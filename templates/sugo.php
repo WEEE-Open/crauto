@@ -221,7 +221,7 @@ $this->layout('base', ['title' => 'Welcome'])
 		},
 		template: `
 			<div>
-				<h1>Sign the SIR</h1>
+				<h1>Sign the F-MOD</h1>
 				<div v-if="loading">Loading...</div>
 				<template v-else-if="screen === 'chooseUser'">
 					<form class="form-inline">

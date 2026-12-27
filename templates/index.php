@@ -15,7 +15,7 @@ $this->layout('base', ['title' => 'Welcome']) ?>
 	</div>
 <?php endif ?>
 <?php if (!$signedSir) : ?>
-	<p class="alert alert-warning">You need to sign your SIR! <a href="/sugo.php?uid=<?= urlencode($uid)?>" class="btn btn-sm btn-warning">Sign the SIR</a></p>
+	<p class="alert alert-warning">You need to sign your F-MOD! <a href="/sugo.php?uid=<?= urlencode($uid)?>" class="btn btn-sm btn-warning">Sign the F-MOD</a></p>
 <?php endif ?>
 <h2>Enabled services</h2>
 <p>What can I access with this account?</p>

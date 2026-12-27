@@ -15,7 +15,7 @@ $this->layout('base', ['title' => 'Privacy policy']) ?>
 <ul>
 	<li>Identificare la persona in quanto membro del team, fornire accesso alle varie applicazioni utilizzabili dai membri del team</li>
 	<li>Conservare informazioni (log) su alcune azioni compiute in alcune applicazioni consultabili dai membri del team con il fine di mantenere uno storico dei lavori effettuati. Ad esempio possono essere conservati l'username, la data, l'ora e l'azione effettuata su qualche oggetto all'interno del software di inventario, per ogni azione.</li>
-	<li>Precompilare un documento (SIR) che verrà fornito al Politecnico di Torino, per tutto il personale che accederà al laboratorio del team</li>
+	<li>Precompilare un documento (F-MOD) che verrà fornito al Politecnico di Torino, per tutto il personale che accederà al laboratorio del team</li>
 	<li>Fornire qualunque altro dato al Politecnico di Torino qualora richiesto da tale ente, ad esempio per fini assicurativi, di identificazione dei membri del team, etc...</li>
 </ul>
 <p>La base giuridica del predetto trattamento è il consenso o, quando previsto, l'adempimento di obblighi legali.</p>
@@ -23,7 +23,7 @@ $this->layout('base', ['title' => 'Privacy policy']) ?>
 <h2>Destinatari dei dati personali</h2>
 <p>Il destinatario dei dati raccolti è il Team WEEE Open e inoltre il Politecnico di Torino nei casi elencati precedentemente.</p>
 <h2>Modalità di trattamento e periodo di conservazione dei dati</h2>
-<p>La generazione di log, il controllo di accesso alle applicazioni e all'interno delle applicazioni, e la generazione della SIR vengono svolti in maniera automatizzata.</p>
+<p>La generazione di log, il controllo di accesso alle applicazioni e all'interno delle applicazioni, e la generazione del F-MOD vengono svolti in maniera automatizzata.</p>
 <p>Ogni altra operazione viene svolta in forma manuale da persone autorizzate al trattamento.</p>
 <p>I dati verranno conservati in Paesi membri dell'Unione Europea o in Svizzera, a seconda del server utilizzato al momento. La Svizzera è un Paese che la Commissione Europea ha ritenuto adeguato per il trasferimento di dati personali.</p>
 <p>I dati verranno cancellati dopo un massimo di 365 giorni dall'uscita della persona dal team (volontaria o per espulsione o in qualunque altra forma), ad eccezione dei dati presenti nei log, che potranno essere conservati più a lungo o pseudonimizzati.</p>

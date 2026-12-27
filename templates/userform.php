@@ -33,7 +33,7 @@ $attributeNames = [
 	'description' => 'Notes',
 	'nsaccountlock' => 'Account locked',
 	'haskey' => 'Has a key to the lab',
-	'signedsir' => 'SIR signed',
+	'signedsir' => 'F-MOD signed',
 ];
 ?>
 <form method="POST">

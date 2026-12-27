@@ -112,7 +112,7 @@ if ($columns > 0) :
 
 	<?php if (count($sirsToSign) > 0) : ?>
 		<div class="<?= $class ?>">
-			<h2>SIRs to print (<?= count($sirsToSign) ?>)</h2>
+			<h2>F-MOD forms to print (<?= count($sirsToSign) ?>)</h2>
 				<ul class="list-unstyled">
 					<?php foreach ($sirsToSign as $user) :
 						$schacpersonaluniquecode = isset($user['schacpersonaluniquecode']) ? $this->e($user['schacpersonaluniquecode']) : null; ?>

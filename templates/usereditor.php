@@ -36,6 +36,6 @@ $modified = $modified->format('Y-m-d H:i:s') . ' UTC';
 	]); ?>
 <?= $this->fetch('authenticationform', ['requireOldPassword' => $adminRequireOldPassword]) ?>
 <div class="mb-2">
-	<a class="btn btn-outline-primary" href="/sir.php?uid=<?= $this->e($attributes['uid']) ?>">Download SIR 📝</a>
+	<a class="btn btn-outline-primary" href="/sir.php?uid=<?= $this->e($attributes['uid']) ?>">Download F-MOD 📝</a>
 </div>
 <small>Created <?= $created ?> - Last modified <?= $modified ?></small>

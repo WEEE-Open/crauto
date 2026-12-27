@@ -20,7 +20,7 @@ function safetyTestIcon(int $testDaysDiff, bool $testScheduled, bool $signedSir)
 	if ($signedSir) {
 		$sir = '';
 	} else {
-		$sir = '<i class="fas fa-print text-danger" title="SIR not yet signed!"></i>';
+		$sir = '<i class="fas fa-print text-danger" title="F-MOD not yet signed!"></i>';
 	}
 
 	if ($testScheduled) {

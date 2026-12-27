@@ -21,7 +21,7 @@ cp config/config-example.php config/config.php
 php -S localhost:8777 -t public
 ```
 
-### SIR generation
+### F-MOD generation
 
 To set up that functionality:
 
