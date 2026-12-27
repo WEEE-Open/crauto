@@ -13,6 +13,10 @@ $sirsToSign = [];
 $keys = [];
 $today = new DateTimeImmutable();
 
+usort($users, function (array $a, array $b): int {
+	return strcasecmp($a['sn'] ?? '', $b['sn'] ?? '') ?: strcasecmp($a['cn'], $b['cn']);
+});
+
 for ($i = 0; $i < count($users); ++$i) {
 	$signedSir = boolval($users[$i]['signedsir'] ?? false);
 	list($testDaysDiff, $testScheduled) = safetyTest($users[$i], $testdates, $today);
@@ -45,24 +49,24 @@ $lockedUsers = array_filter($users, function($user) {
 	</div>
 <?php endif ?>
 
-<!-- Non Locked user table -->
+<!-- Non Locked user table. Users are already sorted by surname, data-order lets the "Full name" column keep that order. -->
 <table class="table" data-toggle="table">
 	<thead class="thead-dark">
 	<tr>
 		<!--<th scope="col" class="text-center" data-sortable="false">Photo</th>-->
 		<th scope="col" class="text-center" data-sortable="true">Username</th>
-		<th scope="col" class="text-center" data-sortable="true">Full name</th>
+		<th scope="col" class="text-center" data-sortable="true" data-field="cn" data-sort-name="_cn_data.order">Full name</th>
 		<th scope="col" class="text-center" data-sortable="true">Role and groups</th>
 		<th scope="col" class="text-center" data-sortable="true">Test done</th>
 		<th scope="col" class="text-center" data-sortable="true">Telegram</th>
 	</tr>
 	</thead>
 	<tbody>
-	<?php foreach ($activeUsers as $user) : ?>
+	<?php foreach ($activeUsers as $order => $user) : ?>
 		<tr>
 			<!--<td class="photo"><img alt="profile picture" src=""></td>-->
 			<td class="text-center" ><a href="/people.php?uid=<?= urlencode($user['uid']) ?>"><?= $this->e($user['uid']) ?></a></td>
-			<td class="text-center"><?= $this->e($user['cn']) ?></td>
+			<td class="text-center" data-order="<?= $order ?>"><?= $this->e($user['cn']) ?></td>
 			<td class="text-center"><?= nl2br($user['websitedescription'] ?? '', false) ?><br><small><?= !empty($user['memberof']) ? implode(', ', $user['memberof']) : '' ?></small></td>
 			<td class="text-center"><?= safetyTestIcon($user["testDaysDiff"], $user["testScheduled"], $user["signedSir"]); ?></td>
 			<td class="text-center"><?= Template::telegramColumn($user['telegramnickname'], $user['telegramid']); ?></td>
@@ -150,7 +154,7 @@ if ($columns > 0) :
 	<tr>
 		<!--<th scope="col" class="text-center" data-sortable="false">Photo</th>-->
 		<th scope="col" class="text-center" data-sortable="true">Username</th>
-		<th scope="col" class="text-center" data-sortable="true">Full name</th>
+		<th scope="col" class="text-center" data-sortable="true" data-field="cn" data-sort-name="_cn_data.order">Full name</th>
 		<th scope="col" class="text-center" data-sortable="true">Created on</th>
 		<th scope="col" class="text-center" data-sortable="true">Groups</th>
 		<th scope="col" class="text-center" data-sortable="true">Test done</th>
@@ -159,7 +163,7 @@ if ($columns > 0) :
 	</thead>
 	<tbody>
 	<?php
-	foreach ($lockedUsers as $user) : ?>
+	foreach ($lockedUsers as $order => $user) : ?>
 		<?php
 		// Do not call $extractInfo, these users were already parsed
 		$signedSir = boolval($user['signedsir'] ?? false);
@@ -173,7 +177,7 @@ if ($columns > 0) :
 		<tr class="locked">
 			<!--<td class="photo"><img alt="profile picture" src=""></td>-->
 			<td class="text-center"><a href="/people.php?uid=<?= urlencode($user['uid']) ?>"><?= $this->e($user['uid']) ?></a></td>
-			<td class="text-center"><?= $this->e($user['cn']) ?></td>
+			<td class="text-center" data-order="<?= $order ?>"><?= $this->e($user['cn']) ?></td>
 			<td class="text-center"><?= $creationDate ?></td>
 			<td class="text-center"><?= !empty($user['memberof']) ? implode(', ', $user['memberof']) : '' ?></td>
 			<td class="text-center"><?= safetyTestIcon($testDaysDiff, $testScheduled, $signedSir); ?></td>
