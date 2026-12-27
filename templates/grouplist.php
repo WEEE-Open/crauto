@@ -48,15 +48,16 @@ foreach ($users as $user) {
 ksort($groups); ?>
 
 <h4> Index </h4>
-<ul>
+<ul id="group-index">
 	<?php foreach ($groups as $name => $group) : ?>
-		<a href="#<?= makeHashSafe($name) ?>"><li><?= $name ?> (<?= count($group) ?>)</li><a>
+		<li><a href="#<?= makeHashSafe($name) ?>"><?= $this->e($name) ?> (<?= count($group) ?>)</a></li>
 	<?php endforeach; ?>
 </ul>
 
 <?php // Printing tables
 foreach ($groups as $name => $group) : ?>
-	<h4 id="<?= makeHashSafe($name) ?>"><?= $name ?> (<?= count($group) ?>)</h4>
+<details class="mb-3" id="<?= makeHashSafe($name) ?>">
+	<summary class="h4"><?= $this->e($name) ?> (<?= count($group) ?>)</summary>
 	<table class="table" data-toggle="table">
 		<thead class="thead-dark">
 		<tr>
@@ -82,7 +83,7 @@ foreach ($groups as $name => $group) : ?>
 					$otherGroups = $user['memberof'];
 					unset($otherGroups[$key]);
 				if (!empty($otherGroups)) {
-					echo implode(', ', $otherGroups);
+					echo $this->e(implode(', ', $otherGroups));
 				}
 				?>
 				</td>
@@ -92,11 +93,20 @@ foreach ($groups as $name => $group) : ?>
 		<?php endforeach; ?>
 		</tbody>
 	</table>
-	<br/>
+</details>
 <?php endforeach; ?>
 
 <script>
-	document.getElementsByName('table').bootstrapTable('refreshOptions', {
-		sortable: true
-	})
+	function openLinkedGroup(hash) {
+		const group = document.getElementById(hash.slice(1));
+		if (group instanceof HTMLDetailsElement) {
+			group.open = true;
+		}
+	}
+
+	document.querySelectorAll('#group-index a').forEach(link => {
+		link.addEventListener('click', () => openLinkedGroup(link.hash));
+	});
+	window.addEventListener('hashchange', () => openLinkedGroup(location.hash));
+	openLinkedGroup(location.hash);
 </script>
