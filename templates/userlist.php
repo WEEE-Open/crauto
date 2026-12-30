@@ -51,7 +51,7 @@ $lockedUsers = array_filter($users, function($user) {
 	<tr>
 		<!--<th scope="col" class="text-center" data-sortable="false">Photo</th>-->
 		<th scope="col" class="text-center" data-sortable="true">Username</th>
-		<th scope="col" class="text-center" data-sortable="true">Full name</th>
+		<th scope="col" class="text-center" data-sortable="true" data-sort-name="_data.nameorder">Full name</th>
 		<th scope="col" class="text-center" data-sortable="true">Role and groups</th>
 		<th scope="col" class="text-center" data-sortable="true">Test done</th>
 		<th scope="col" class="text-center" data-sortable="true">Telegram</th>
@@ -59,7 +59,7 @@ $lockedUsers = array_filter($users, function($user) {
 	</thead>
 	<tbody>
 	<?php foreach ($activeUsers as $user) : ?>
-		<tr>
+		<tr data-nameorder="<?= $this->e(trim(($user['sn'] ?? '') . ' ' . $user['cn'])) ?>">
 			<!--<td class="photo"><img alt="profile picture" src=""></td>-->
 			<td class="text-center" ><a href="/people.php?uid=<?= urlencode($user['uid']) ?>"><?= $this->e($user['uid']) ?></a></td>
 			<td class="text-center"><?= $this->e($user['cn']) ?></td>
@@ -150,7 +150,7 @@ if ($columns > 0) :
 	<tr>
 		<!--<th scope="col" class="text-center" data-sortable="false">Photo</th>-->
 		<th scope="col" class="text-center" data-sortable="true">Username</th>
-		<th scope="col" class="text-center" data-sortable="true">Full name</th>
+		<th scope="col" class="text-center" data-sortable="true" data-sort-name="_data.nameorder">Full name</th>
 		<th scope="col" class="text-center" data-sortable="true">Created on</th>
 		<th scope="col" class="text-center" data-sortable="true">Groups</th>
 		<th scope="col" class="text-center" data-sortable="true">Test done</th>
@@ -170,7 +170,7 @@ if ($columns > 0) :
 		$creationDate = $creationDate->format('Y-m-d');
 		?>
 
-		<tr class="locked">
+		<tr class="locked" data-nameorder="<?= $this->e(trim(($user['sn'] ?? '') . ' ' . $user['cn'])) ?>">
 			<!--<td class="photo"><img alt="profile picture" src=""></td>-->
 			<td class="text-center"><a href="/people.php?uid=<?= urlencode($user['uid']) ?>"><?= $this->e($user['uid']) ?></a></td>
 			<td class="text-center"><?= $this->e($user['cn']) ?></td>
