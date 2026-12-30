@@ -28,6 +28,16 @@ for ($i = 0; $i < count($users); ++$i) {
 	$users[$i]["signedSir"] = $signedSir;
 }
 
+usort($users, function (array $a, array $b): int {
+	// LDAP may return a missing surname or more than one value.
+	$surnameA = ((array) ($a['sn'] ?? []))[0] ?? '';
+	$surnameB = ((array) ($b['sn'] ?? []))[0] ?? '';
+
+	return strcasecmp($surnameA, $surnameB)
+		?: strcasecmp($a['cn'], $b['cn'])
+		?: strcasecmp($a['uid'], $b['uid']);
+});
+
 $activeUsers = array_filter($users, function($user) {
 	return !isset($user['nsaccountlock']) || $user['nsaccountlock'] === null;
 });
